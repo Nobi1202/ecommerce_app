@@ -14,6 +14,7 @@ import 'package:ecommerce_app/core/logging/app_logger.dart' as _i591;
 import 'package:ecommerce_app/core/logging/console_app_logger.dart' as _i122;
 import 'package:ecommerce_app/di/third_party_module.dart' as _i980;
 import 'package:ecommerce_app/repositories/auth_repository.dart' as _i259;
+import 'package:ecommerce_app/repositories/user_repository.dart' as _i376;
 import 'package:ecommerce_app/services/local/local_storage.dart' as _i351;
 import 'package:ecommerce_app/services/remote/firebase_service.dart' as _i756;
 import 'package:firebase_auth/firebase_auth.dart' as _i59;
@@ -55,6 +56,12 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i259.AuthRepository>(
       () => _i259.AuthRepository(
+        gh<_i756.FirebaseService>(),
+        gh<_i591.AppLogger>(),
+      ),
+    );
+    gh.lazySingleton<_i376.UserRepository>(
+      () => _i376.UserRepository(
         gh<_i756.FirebaseService>(),
         gh<_i591.AppLogger>(),
       ),

@@ -51,4 +51,9 @@ class AuthRepository {
       rethrow;
     }
   }
+
+  /// check if user is logged in
+  Future<bool> isUserLoggedIn() async {
+    return _firebaseService.isUserLoggedIn();
+  }
 }

@@ -1,6 +1,7 @@
 import 'package:ecommerce_app/router/route_name.dart';
 import 'package:ecommerce_app/screens/create_account/create_account_screen.dart';
 import 'package:ecommerce_app/screens/dashboard/dashboard_screen.dart';
+import 'package:ecommerce_app/screens/setting/setting_screen.dart';
 import 'package:ecommerce_app/screens/sign_in/sign_in_screen.dart';
 import 'package:ecommerce_app/screens/splash/splash_screen.dart';
 import 'package:flutter/material.dart';
@@ -32,6 +33,11 @@ class AppRouter {
         path: RouteName.dashboard,
         name: RouteName.dashboard,
         builder: (context, state) => const DashboardScreen(),
+      ),
+      GoRoute(
+        path: RouteName.settings,
+        name: RouteName.settings,
+        builder: (context, state) => const SettingScreen(),
       ),
     ],
   );

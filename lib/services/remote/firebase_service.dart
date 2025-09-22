@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:ecommerce_app/core/logging/app_logger.dart';
+import 'package:ecommerce_app/models/user_info_dto.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:injectable/injectable.dart';
 
@@ -52,6 +53,38 @@ class FirebaseService {
         stackTrace: stackTrace,
         meta: {'email': email},
       );
+      rethrow;
+    }
+  }
+
+  /// check if user is logged in
+  Future<bool> isUserLoggedIn() async {
+    return _auth.currentUser != null;
+  }
+
+  /// get user info
+  Future<UserInfoDto> getUserInfo() async {
+    try {
+      return _firestore
+          .collection('users')
+          .doc(_auth.currentUser?.uid)
+          .get()
+          .then((value) => UserInfoDto.fromJson(value.data() ?? {}));
+    } catch (e, stackTrace) {
+      _logger.e('Error getting user info', error: e, stackTrace: stackTrace);
+      rethrow;
+    }
+  }
+
+  /// update user info
+  Future<void> updateUserInfo(UserInfoDto userInfo) async {
+    try {
+      await _firestore
+          .collection('users')
+          .doc(_auth.currentUser?.uid)
+          .update(userInfo.toJson());
+    } catch (e, stackTrace) {
+      _logger.e('Error updating user info', error: e, stackTrace: stackTrace);
       rethrow;
     }
   }
